@@ -1,0 +1,699 @@
+n,id,tool,definition,handler,tasneem_original,menna_original,differs_on,decision_differed,writes,write_mode,deletes,executes,network,special_case,could_not_trace,notes,guide_version_rules,resource_and_level,operation_evidence,trace_gap,unadjusted_effect,exception_and_affected_effect,adjusted_effect,final_or_unresolved,reason,reviewers_date
+1,sample_400:25,list_projects,https://github.com/muchumahadev2005/intelligenspace-hub/blob/93e7e5989c39f551c70505f29a9ab8a2d6de5215/frontend/src/lib/mcp/tools/list-projects.ts#L4,https://github.com/muchumahadev2005/intelligenspace-hub/blob/93e7e5989c39f551c70505f29a9ab8a2d6de5215/frontend/src/lib/mcp/tools/list-projects.ts#L10,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: devApi.projects.list() → backend API via apiRequest","writes: no
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+notes: The TanStack MCP route runs server-side. devApi.projects.list attempts GET at VITE_API_URL. ensureToken reads browser storage only, so the server path neither forwards a stored browser token nor clears browser keys on 401.",network,yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+2,sample_400:26,search_parts,https://github.com/devanshtangri/Part-Pilot/blob/65f3d557c9dd290a5943e37d47df7df92105f5a3/backend/app/mcp/part_tools.py#L303,https://github.com/devanshtangri/Part-Pilot/blob/65f3d557c9dd290a5943e37d47df7df92105f5a3/backend/app/mcp/part_tools.py#L303,"writes: unsure
+write_mode: additive
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+special_case: R5 debug log
+notes: list_parts DB read; _append_tool_audit writes an audit row (tool, args, client) to DB — unclear if user-visible (R5)","writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+special_case: other (notes)
+notes: search_parts inserts and commits an AuditLog record on success and on handled failures. It is history-visible. SQLite is default, with a configurable PARTPILOT_DATABASE_URL for other backends.","writes, network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+3,sample_400:44,list_api_endpoints,https://github.com/1243sd/skills/blob/5729fc862522d586ed5e1ad57d800f5678777abd/MCP/apifox mcp/apifox-crud-mcp/src/tools.ts#L11,https://github.com/1243sd/skills/blob/5729fc862522d586ed5e1ad57d800f5678777abd/MCP/apifox mcp/apifox-crud-mcp/src/tools.ts#L23,"writes: no
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R3 fixed program
+notes: spawn `apifox` CLI to list endpoints (CLI calls Apifox cloud)","writes: unsure
+deletes: unsure
+executes: fixed program
+network: unsure
+could_not_trace: yes
+special_case: R3 fixed program
+notes: listEndpoints launches the installed Apifox executable with a fixed endpoint-list operation. The CLI's transport and side effects cannot be established from this commit.","writes, deletes, network, could_not_trace",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+4,sample_400:63,get_cloudfront_overview,https://github.com/Sidd27/infrawise/blob/857a8c181a974ebb3a2bd6c69ec99f6ba9716430/src/server/index.ts#L1250,https://github.com/Sidd27/infrawise/blob/857a8c181a974ebb3a2bd6c69ec99f6ba9716430/src/server/index.ts#L1261,"writes: no
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+special_case: R5 debug log
+notes: Reads in-memory graph after reload() of local snapshot; logger.info only","writes: yes
+write_mode: overwrite
+deletes: no
+executes: fixed program
+network: open target
+could_not_trace: no
+special_case: R1 bookkeeping
+notes: logged → deferred loadGraphState → runAnalyze on a cold or stale cache. Analysis refreshes persisted graph snapshots that later tools return, can connect to configured DB hosts, and can launch the Python source scanner.","writes, write_mode, executes, network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+5,sample_400:65,spawner_down,https://github.com/Flosk6/Spawner/blob/601beafdd7e104af1fa5dc0d95cfdfa0d5bb0463/apps/cli/src/mcp.ts#L309,https://github.com/Flosk6/Spawner/blob/601beafdd7e104af1fa5dc0d95cfdfa0d5bb0463/apps/cli/src/mcp.ts#L317,"writes: no
+deletes: yes
+executes: no
+network: fixed host
+could_not_trace: no
+notes: lifecycle(down): api.delete(/envs/{id}) on Spawner API, waits for job — provider deletes containers/data (A1)","writes: yes
+write_mode: modifying
+deletes: yes
+executes: fixed program
+network: open target
+could_not_trace: no
+notes: lifecycle sends DELETE to a configured Spawner server. The pinned backend destroy job updates status and removes containers, volumes and workspace data using Docker Compose and Git worktree cleanup.","writes, write_mode, executes, network",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+6,sample_400:105,ledger_note,https://github.com/Eriyc/agents/blob/35e069926ffcfb149782e799dea6734a57f5a8fd/plugins/agents-ledger/src/mcp/server.ts#L139,https://github.com/Eriyc/agents/blob/35e069926ffcfb149782e799dea6734a57f5a8fd/plugins/agents-ledger/src/mcp/server.ts#L144,"writes: yes
+write_mode: additive
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: `bd --directory <goal> update <id> --append-notes <note>` then refresh status HTML page","writes: yes
+write_mode: overwrite
+deletes: unsure
+executes: fixed program
+network: unsure
+could_not_trace: yes
+special_case: R2 cleanup
+notes: appendNote launches bd update with an append operation and refreshExistingStatusPage atomically replaces a previously created board. Beads internals are outside the pinned source.","write_mode, deletes, network, could_not_trace, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+7,sample_400:131,get_workflow,https://github.com/fedec65/BetterCallClaudeMCP_Italy/blob/690b992d9d30a82a02efebde07a875a2aab084f0/mcp-servers/workflows/src/server.ts#L94,https://github.com/fedec65/BetterCallClaudeMCP_Italy/blob/690b992d9d30a82a02efebde07a875a2aab084f0/mcp-servers/workflows/src/server.ts#L94,"writes: no
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+special_case: R1 bookkeeping
+notes: SELECT from workflows; ensureSchema() creates tables + upserts agents_manifest on first call (own bookkeeping)","writes: yes
+write_mode: modifying
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+special_case: other (notes)
+notes: The real switch handler calls ensureSchema before SELECT. On first use it creates schema and upserts existing agent-manifest rows in the configured Postgres database.","writes, write_mode, network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+8,sample_400:138,list_code_analyzer_rules,https://github.com/advancedcommunities/salesforce-mcp-server/blob/11fb4344a89679ec3e43fa583c0912c7b423f8ce/src/tools/code-analyzer.ts#L209,https://github.com/advancedcommunities/salesforce-mcp-server/blob/11fb4344a89679ec3e43fa583c0912c7b423f8ce/src/tools/code-analyzer.ts#L253,"writes: no
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: exec `sf code-analyzer rules` via shell; input args shell-quoted with shq (program fixed, args from input)","writes: unsure
+deletes: unsure
+executes: command from input
+network: unsure
+could_not_trace: yes
+special_case: other (notes)
+notes: listCodeAnalyzerRules constructs a shell command from the fixed Salesforce rules subcommand and quoted tool arguments. The installed CLI/plugin determines downstream state and network effects.","writes, deletes, executes, network, could_not_trace, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+9,sample_400:145,add_time_spent,https://github.com/ylt/gitlab-mcp/blob/b7ed6cce151314ce26c61d29d038fba71a13a936/src/gitlab_mcp/tools/issues.py#L394,https://github.com/ylt/gitlab-mcp/blob/b7ed6cce151314ce26c61d29d038fba71a13a936/src/gitlab_mcp/tools/issues.py#L394,"writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: python-gitlab issue.add_spent_time(duration) → GitLab API (configured URL); mutation = write","writes: yes
+write_mode: modifying
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+notes: The handler resolves the configured GitLab project/issue. python-gitlab's TimeTrackingMixin POSTs add_spent_time, then time_stats returns the issue's aggregate. GITLAB_API_URL can override the default host.","write_mode, network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+10,sample_400:178,list_case_files,https://github.com/debitura/Debitura.MCP/blob/aeaf316d2739076b8fa5def27362929f887daee7/src/tools/read.ts#L469,https://github.com/debitura/Debitura.MCP/blob/aeaf316d2739076b8fa5def27362929f887daee7/src/tools/read.ts#L483,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: api.GET /cases/{id}/files (Debitura API)","writes: no
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+notes: The OpenAPI client GETs case files via DEBITURA_API_BASE_URL, which can override the default host. The handler parses returned download links without fetching them.",network,yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+11,sample_400:185,claude_stop,https://github.com/Alex-Kaff/claude-wrap-mcp/blob/a883d9e254ab5c0d5e5a6419a8bcfb1ac396aa57/src/tools/lifecycle.ts#L8,https://github.com/Alex-Kaff/claude-wrap-mcp/blob/a883d9e254ab5c0d5e5a6419a8bcfb1ac396aa57/src/tools/lifecycle.ts#L26,"writes: yes
+write_mode: modifying
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: other (notes)
+notes: session.stop: claude-wrap shutdown/destroy or taskkill /F /T on pid; ends a spawned session (state change, not data). External sessions refused","writes: yes
+write_mode: modifying
+deletes: yes
+executes: fixed program
+network: unsure
+could_not_trace: yes
+special_case: R3 fixed program
+notes: The stop implementations terminate owned sessions and remove live session state. The windowed path may use a fixed taskkill program. In-process and print shutdown delegate to the external claude-wrap package.","deletes, network, could_not_trace, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+12,sample_400:227,video_analyze,https://github.com/BrightWayAI/video-analyzer/blob/7e2705f29cdac02a4e26de73d0ffb43b77fd20b9/video-analyzer-mcp/video_analyzer_mcp/server.py#L224,https://github.com/BrightWayAI/video-analyzer/blob/7e2705f29cdac02a4e26de73d0ffb43b77fd20b9/video-analyzer-mcp/video_analyzer_mcp/server.py#L224,"writes: yes
+write_mode: overwrite
+deletes: no
+executes: fixed program
+network: open target
+could_not_trace: no
+special_case: R3 fixed program
+notes: yt-dlp downloads input URL; ffmpeg/whisper; Anthropic API; writes output/<video title>/frames + storyboard (existing files from an earlier run with same title get overwritten); tempdir = P3","writes: yes
+write_mode: overwrite
+deletes: no
+executes: fixed program
+network: open target
+could_not_trace: yes
+special_case: R2 cleanup
+notes: process_video invokes FFmpeg/FFprobe and optionally yt-dlp for an input URL. The title-based frame/storyboard output can replace files on repeat runs. Download staging is temporary. Whisper/CLI internals were not fully traced.","could_not_trace, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+13,sample_400:246,list_my_tasks,https://github.com/gqy20/mmag/blob/5fd1d57182501e3ab4067168a79fe1ef1cdc0dfe/src/mmag/lark_cli_server.py#L110,https://github.com/gqy20/mmag/blob/5fd1d57182501e3ab4067168a79fe1ef1cdc0dfe/src/mmag/lark_cli_server.py#L110,"writes: no
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R3 fixed program
+notes: lark-cli task +get-my-tasks --as user --json (CLI talks to Lark)","writes: unsure
+deletes: unsure
+executes: fixed program
+network: unsure
+could_not_trace: yes
+special_case: R3 fixed program
+notes: The wrapper starts the installed lark-cli with a fixed task-list operation and a bounded completion flag. The pinned repo does not contain the CLI's auth, storage or transport implementation.","writes, deletes, network, could_not_trace",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+14,sample_400:269,get_job,https://github.com/klocekian/jobsearch/blob/48af5a353bb58ecd58b77f8ada126b1467f3bcf5/src/mcp/server.ts#L204,https://github.com/klocekian/jobsearch/blob/48af5a353bb58ecd58b77f8ada126b1467f3bcf5/src/mcp/server.ts#L216,"writes: no
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+notes: requireJob + listSubmissions (local DB reads)","writes: yes
+write_mode: modifying
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+special_case: other (notes)
+notes: requireJob and listSubmissions call getDb. First use creates missing tables/indexes and can backfill existing job rows. TURSO_DATABASE_URL may point to a remote database.","writes, write_mode, network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+15,sample_400:291,nocode_start_review_repair,https://github.com/omer-demir/nocode/blob/e8bfbf4ad654265b180d3a76d3ccd35d9145e79b/src/gateway/mcp-server.ts#L121,https://github.com/omer-demir/nocode/blob/e8bfbf4ad654265b180d3a76d3ccd35d9145e79b/src/gateway/mcp-server.ts#L138,"writes: unsure
+write_mode: unknown
+deletes: unsure
+executes: unsure
+network: unsure
+could_not_trace: yes
+notes: executions.launchWorkflow(""review-repair"", repositoryUrl, fresh, placement) → ExecutionController not found in repo snapshot. Likely clones repositoryUrl (open target) and runs agents; fresh=true may reset workspaces","writes: yes
+write_mode: modifying
+deletes: yes
+executes: command from input
+network: open target
+could_not_trace: yes
+special_case: R2 cleanup
+notes: ExecutionService queues the workflow and launches the background run. Workspace preparation clones the supplied repository and fresh mode can remove a pre-existing workspace. Runtime model-generated actions cannot be enumerated statically.","writes, write_mode, deletes, executes, network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+16,sample_400:296,update_task,https://github.com/orholam/kanban_ai/blob/b36589048440f862ea1eacaf0771fda412a6d617/frontend/api/_lib/mcp/registerTools.ts#L223,https://github.com/orholam/kanban_ai/blob/b36589048440f862ea1eacaf0771fda412a6d617/frontend/api/_lib/mcp/registerTools.ts#L241,"writes: yes
+write_mode: modifying
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: supabase.from(""tasks"").update(patch).eq(id); analytics event row via recordMcpToolCall","writes: yes
+write_mode: modifying
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+notes: board.updateTask updates existing Supabase task fields. runTool also attempts an analytics insert. The Supabase endpoint is configured by deployment.",network,yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+17,sample_400:316,where_is_memory,https://github.com/danielmarbach/mnemonic/blob/37b59db00f8b61c23c6296329b6d2a874d26d1ad/src/tools/where-is-memory.ts#L15,https://github.com/danielmarbach/mnemonic/blob/37b59db00f8b61c23c6296329b6d2a874d26d1ad/src/tools/where-is-memory.ts#L43,"writes: yes
+write_mode: modifying
+deletes: yes
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R6 git
+notes: ensureBranchSynced: if cwd given and git branch changed → vault git fetch, pull --rebase, push + embeddings backfill. Pull can delete/modify notes. Only on that path; otherwise read-only findNote","writes: yes
+write_mode: modifying
+deletes: yes
+executes: fixed program
+network: open target
+could_not_trace: no
+special_case: other (notes)
+notes: ensureBranchSynced can trigger Git fetch, pull --rebase and push to configured remotes, plus embedding backfill. Pulling a deletion can remove an existing local note.","network, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+18,sample_400:319,upload_document,https://github.com/mehdi-mirzapour/Docx-AI-Agent/blob/9576ee52e220d76fd11b3958ea52041616b27d83/backend/server.py#L334,https://github.com/mehdi-mirzapour/Docx-AI-Agent/blob/9576ee52e220d76fd11b3958ea52041616b27d83/backend/server.py#L334,"writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+notes: httpx.get(file_url) from input; saves uploads/<new uuid>.docx + in-memory documents map","writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+special_case: R2 cleanup
+notes: The registration at L334 dispatches through app.call_tool. The branch GETs the supplied URL, creates a UUID-named DOCX and adds it to the session document map. Unlink paths clean up the newly created file.",special_case,yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+19,sample_400:356,typesys_engineer_verify,https://github.com/marlinspike/TypeSystem/blob/2fd6674cd866cf65500507a5d0b2791d3892a9f1/packages/engineer/src/mcp.ts#L42,https://github.com/marlinspike/TypeSystem/blob/2fd6674cd866cf65500507a5d0b2791d3892a9f1/packages/engineer/src/mcp.ts#L42,"writes: yes
+write_mode: overwrite
+deletes: yes
+executes: command from input
+network: fixed host
+could_not_trace: no
+special_case: R2 cleanup
+notes: verifyMission: rm -rf <dir>/dist then tsc + esbuild rebuild; spawns the app server built from user dir (code from input); fetch to localhost app. dist delete = previous build output, needs review","writes: yes
+write_mode: overwrite
+deletes: yes
+executes: command from input
+network: unsure
+could_not_trace: yes
+special_case: other (notes)
+notes: The verify dispatcher selects a caller-specified app directory, removes its old dist tree, rebuilds, and runs its code. The harness uses loopback HTTP. Further app effects depend on code absent from the pinned repo.","network, could_not_trace, special_case",yes,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+20,sample_400:14,get_stats,https://github.com/Packi1992/calicomp-mcp/blob/430ea6719edc13fada8aebc44c8964496d66ca8d/src/tools/get_stats.ts#L547,https://github.com/Packi1992/calicomp-mcp/blob/430ea6719edc13fada8aebc44c8964496d66ca8d/src/tools/get_stats.ts#L577,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: getSnapshot → fetchSnapshot/profile/catalog from serverUrl; in-memory 60s cache only","writes: no
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+special_case: R1 bookkeeping
+notes: getSnapshot can populate or replace a private TTL cache after GETs to CALICOMP_SERVER_URL. Statistics and labels are computed locally. No persistent app mutation was found.","network, special_case",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+21,sample_400:24,canvas_spawn,https://github.com/FTShare-Lab/ft-tui-kit/blob/15a305771a71391deb5975a43d573083490ce2d7/src/hosts/codex/mcp-server.ts#L100,https://github.com/FTShare-Lab/ft-tui-kit/blob/15a305771a71391deb5975a43d573083490ce2d7/src/hosts/codex/mcp-server.ts#L117,"writes: yes
+write_mode: additive
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: Writes runtime dir (config.json, launch.json) and opens a tmux split pane running renderer from registered manifest; pane persists after call","writes: yes
+write_mode: additive
+deletes: no
+executes: fixed program
+network: open target
+could_not_trace: no
+special_case: R2 cleanup
+notes: CanvasManager creates a widget runtime and launches a registered renderer via tmux. Market and security renderer startup can fetch configured hosts. Error cleanup removes only the runtime created in this call.","network, special_case",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+22,sample_400:29,todo_delete_project,https://github.com/devbyanuwat/mcp-todo-server/blob/909cc0e4d35f1f34e2ac2f4c4f499a26b4135eee/src/index.ts#L222,https://github.com/devbyanuwat/mcp-todo-server/blob/909cc0e4d35f1f34e2ac2f4c4f499a26b4135eee/src/index.ts#L237,"writes: no
+deletes: yes
+executes: no
+network: no
+could_not_trace: no
+notes: store.deleteProject: splice project + filter its todos, saveData() rewrites JSON file","writes: yes
+write_mode: overwrite
+deletes: yes
+executes: no
+network: no
+could_not_trace: no
+notes: store.deleteProject removes an existing project and its todos, then saveData rewrites the existing JSON store.","writes, write_mode",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+23,sample_400:62,list_habits,https://github.com/baselhusam/daily-hub/blob/d17a3a5ffcbecdeda3d9dcf8e26d436d9cada4ac/src/lib/mcp/server.ts#L180,https://github.com/baselhusam/daily-hub/blob/d17a3a5ffcbecdeda3d9dcf8e26d436d9cada4ac/src/lib/mcp/server.ts#L187,"writes: no
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+special_case: R1 bookkeeping
+notes: prisma findMany dailyTask + completionLog; ensureDatabaseReady = schema bookkeeping","writes: yes
+write_mode: modifying
+deletes: no
+executes: no
+network: no
+could_not_trace: yes
+special_case: R1 bookkeeping
+notes: ensureDatabaseReady can set persistent SQLite journal_mode=WAL on first use. The two Prisma reads follow. SQLite is enforced, and the generated Prisma client is absent from the commit.","writes, write_mode, could_not_trace",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+24,sample_400:78,list-replies,https://github.com/EmilyThaHuman/canva-mcp-server/blob/0bf43437006515299d665f3fd4614a81f26d8638/src/server/server.ts#L690,https://github.com/EmilyThaHuman/canva-mcp-server/blob/0bf43437006515299d665f3fd4614a81f26d8638/src/server/server.ts#L690,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: canvaApiRequest GET /designs/{id}/comments/{thread}/replies","writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: The real list-replies dispatcher GETs the Canva API. The auth path may refresh the session's in-memory token via POST (R1).",special_case,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+25,sample_400:170,stuttgart_ical2json,https://github.com/mfa/str-ical2json/blob/5bd6817391277a8fec55e6fd71b2d9fd9721a91d/app/main.py#L93,https://github.com/mfa/str-ical2json/blob/5bd6817391277a8fec55e6fd71b2d9fd9721a91d/app/main.py#L93,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: httpx GET service.stuttgart.de/lhs-services/aws/api/ical; street validated vs local CSV","writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R5 debug log
+notes: app/main.py: after address validation, HTTPX GETs service.stuttgart.de. ctx.info calls are diagnostic.",special_case,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+26,sample_400:239,update_skill,https://github.com/changeroa/gisool/blob/60b3bdd3d54d6d07b3292d1c5dd0d18861e88371/server/src/codex.ts#L235,https://github.com/changeroa/gisool/blob/60b3bdd3d54d6d07b3292d1c5dd0d18861e88371/server/src/codex.ts#L239,"writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R1 bookkeeping
+notes: Proxies update_skill to upstream gisul server (other_tool, configured URL or stdio); replaces SKILL.md content; cache.clear() = bookkeeping","writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+special_case: R2 cleanup
+notes: The bridge forwards update_skill to a configured HTTP upstream or an already-connected stdio process. The pinned stdio server atomically replaces SKILL.md. The HTTP worker writes a new Git tree and commit and advances main.","network, special_case",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+27,sample_400:257,find-option-expirations,https://github.com/blake365/options-chain/blob/320d48791351c64986869a3695d3f862892b5e35/src/tools.ts#L177,https://github.com/blake365/options-chain/blob/320d48791351c64986869a3695d3f862892b5e35/src/tools.ts#L187,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: provider.getOptionExpirations → Tradier/Alpaca API (base URL from env/default)","writes: no
+deletes: no
+executes: no
+network: open target
+could_not_trace: no
+notes: getOptionExpirations delegates to Alpaca or Tradier. Both fetch API data. The provider factory accepts a configured TRADIER_BASE_URL or Alpaca trading base.",network,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+28,sample_400:280,create_github_issue_with_entry,https://github.com/neverinfamous/memory-journal-mcp/blob/f58eb155ec1761a69138f7e1e034b85e95b89f27/src/handlers/tools/github/issue-tools.ts#L20,https://github.com/neverinfamous/memory-journal-mcp/blob/f58eb155ec1761a69138f7e1e034b85e95b89f27/src/handlers/tools/github/issue-tools.ts#L66,"writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: db.createEntry journal entry, github.createIssue, optional addProjectItem/moveProjectItem; updateEntry on own entry on failure","writes: yes
+write_mode: additive
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R3 fixed program
+notes: resolveOwnerRepo can run local git branch/remote discovery. The handler creates a new journal entry and GitHub issue, optionally adds the new issue to a board, then finalizes state created by this same call.","executes, special_case",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+29,sample_400:284,record_note,https://github.com/gkrisz22/ai_context/blob/41a175eda35d03700ab04a44c79637aba13bcd18/src/server.ts#L93,https://github.com/gkrisz22/ai_context/blob/41a175eda35d03700ab04a44c79637aba13bcd18/src/server.ts#L115,"writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+notes: recordNote appends bullet to memory.md (writeAtomic) + regenerateIndex; no write if duplicate","writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+special_case: R1 bookkeeping
+notes: recordNote atomically rewrites existing memory.md on a new note, and regenerateIndex replaces the derived index. The note remains available to later calls. Duplicate notes skip both.","write_mode, special_case",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+30,sample_400:308,write_memory,https://github.com/oogxdd/type/blob/99c841eecc20c5008b7c056651465806c7cd2874/apps/notes-mcp/src/server.ts#L72,https://github.com/oogxdd/type/blob/99c841eecc20c5008b7c056651465806c7cd2874/apps/notes-mcp/src/server.ts#L73,"writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+notes: observer.writeMemory: createNote (new) or updateNote replacing existing note content (with expectedRevision); also writes intent receipt in agent/memory-updates; temp file unlink = P3","writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+special_case: R2 cleanup
+notes: observer.writeMemory creates an intent receipt and may keep history. agent-workspace.updateNote revision-checks and atomically replaces an existing note. Cleanup targets the temporary file.",special_case,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+31,sample_400:310,get_rfo_guidance,https://github.com/1102tools/federal-contracting-mcps/blob/3bb2388809195304a8a1a629bceb564c7249964e/servers/acquisition-gov-mcp/src/acquisition_gov_mcp/server.py#L538,https://github.com/1102tools/federal-contracting-mcps/blob/3bb2388809195304a8a1a629bceb564c7249964e/servers/acquisition-gov-mcp/src/acquisition_gov_mcp/server.py#L538,"writes: no
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R3 fixed program
+notes: _fetch_bytes(GUIDANCE_URLS[resource]) allowlisted URLs; HTML/PDF parsed in python subprocess worker","writes: no
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R2 cleanup
+notes: get_rfo_guidance fetches allowlisted resources with redirect revalidation. It starts fixed HTML/PDF workers and may fall back to curl. The fallback header file is temporary.",special_case,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+32,sample_400:331,add_comment,https://github.com/aaronsomo/github-issues-mcp/blob/ea34baa70d5e6ba8d432cb31d365f2c21dcb04c5/src/server.ts#L318,https://github.com/aaronsomo/github-issues-mcp/blob/ea34baa70d5e6ba8d432cb31d365f2c21dcb04c5/src/server.ts#L333,"writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: POST /repos/{o}/{r}/issues/{n}/comments (create = write); tool only registered with --allow-writes","writes: yes
+write_mode: additive
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+notes: The production client uses api.github.com. add_comment POSTs a new comment when writes are enabled. Owner and repo select a path on that host.",special_case,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+33,sample_400:350,delete_track,https://github.com/evgenygurin/dj-techno-set-builder/blob/abcdb4664c4e5112b885ef871c0c06d2594b27b7/app/mcp/tools/track.py#L176,https://github.com/evgenygurin/dj-techno-set-builder/blob/abcdb4664c4e5112b885ef871c0c06d2594b27b7/app/mcp/tools/track.py#L176,"writes: no
+deletes: yes
+executes: no
+network: no
+could_not_trace: no
+notes: TrackService.delete(local_id) on DB session; delete only","writes: yes
+write_mode: modifying
+deletes: yes
+executes: no
+network: open target
+could_not_trace: no
+notes: tracks.py → TrackService.delete → repository delete/flush. The MCP session dependency commits on success. SQLite is default, and DATABASE_URL also accepts a network database.","writes, write_mode, network",no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+34,sample_400:18,list_projects,https://github.com/caraxces/ke/blob/8729bcae0989b5f072de69662a1062a88d66f0cd/packages/mcp/src/server.ts#L35,https://github.com/caraxces/ke/blob/8729bcae0989b5f072de69662a1062a88d66f0cd/packages/mcp/src/server.ts#L35,"writes: no
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+notes: readdir projectsRoot + loadProject(project.json)","writes: no
+deletes: no
+executes: no
+network: no
+could_not_trace: no
+notes: Handler enumerates local directories and checks for project.json. engine.loadProject only reads and parses that JSON.",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+35,sample_400:192,linkedin_list_connections,https://github.com/icharshal/linkedin-automation/blob/1559d392519c221c63a8e46ccec899c5ac06cc3d/mcp/server.py#L208,https://github.com/icharshal/linkedin-automation/blob/1559d392519c221c63a8e46ccec899c5ac06cc3d/mcp/server.py#L208,"writes: yes
+write_mode: overwrite
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R3 fixed program
+notes: run_script: `pkill -f chrome` / taskkill chrome.exe (kills user Chrome!), then python list_connections.py (Playwright → linkedin.com); writes linkedin_connections.csv mode=""w""","writes: yes
+write_mode: overwrite
+deletes: no
+executes: fixed program
+network: fixed host
+could_not_trace: no
+special_case: R3 fixed program
+notes: run_script can stop existing Chrome processes before launching the bundled scrape. list_connections.py visits LinkedIn, scrolls via fixed page code, and opens the existing CSV in write mode.",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+36,sample_400:242,run_audit,https://github.com/Play-New/bending-spoons-ontology/blob/108e8b391798d7518a37bbb19c85e9a889b28488/mcp/server.py#L624,https://github.com/Play-New/bending-spoons-ontology/blob/108e8b391798d7518a37bbb19c85e9a889b28488/mcp/server.py#L624,"writes: no
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: subprocess.run([sys.executable, ""mcp/audit.py""]); audit.py only reads CSV/MD files","writes: no
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: The handler launches mcp/audit.py with the current Python interpreter. The script reads local model files and reports defects to stdout.",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+37,sample_400:245,td_list_insights,https://github.com/saurabhav88/telemetrydeck-mcp/blob/a10db441dbc5784f6ba3bc405a2b66a07846bab1/main.py#L246,https://github.com/saurabhav88/telemetrydeck-mcp/blob/a10db441dbc5784f6ba3bc405a2b66a07846bab1/main.py#L246,"writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: GET api.telemetrydeck.com /apps/{id}/; POST /users/login only to get token","writes: no
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: main.py GETs TelemetryDeck's app endpoint. Missing, expired, or rejected authentication can trigger login POST and refresh an internal in-memory token (R1).",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+38,sample_400:281,setup_workspace,https://github.com/chihacknight/govbot/blob/eefec34067eecb391317524ce004cbc88318579c/actions/mcp/src/index.ts#L86,https://github.com/chihacknight/govbot/blob/eefec34067eecb391317524ce004cbc88318579c/actions/mcp/src/index.ts#L103,"writes: yes
+write_mode: additive
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: workspace.ensure(): mkdir + govbot.yml/README/.gitignore only if missing; `git init` if no .git; `govbot --version`","writes: yes
+write_mode: additive
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: tools.setupWorkspace → workspace.ensure creates missing directories and files, then may run local git init. The optional trace is diagnostic (R5).",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+39,sample_400:377,get_repo_status,https://github.com/TuanDanny/AgentBridge/blob/87712a28c6a8a3e1fa655703572b86025c1d250a/src/mcpServer.ts#L812,https://github.com/TuanDanny/AgentBridge/blob/87712a28c6a8a3e1fa655703572b86025c1d250a/src/mcpServer.ts#L824,"writes: no
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: getGitInfo: spawnSync git rev-parse/status/diff --stat/log (read-only git commands)","writes: no
+deletes: no
+executes: fixed program
+network: no
+could_not_trace: no
+special_case: R3 fixed program
+notes: getGitInfo runs fixed local git status, diff, rev-parse and log commands. Any index stat refresh by git status is internal bookkeeping (R1).",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,
+40,sample_400:392,teams_auth_complete,https://github.com/Tayam-El-Jebari/teams-readonly-mcp/blob/4cade2d79dc502489355b80a20ac98ec7077c927/src/index.ts#L147,https://github.com/Tayam-El-Jebari/teams-readonly-mcp/blob/4cade2d79dc502489355b80a20ac98ec7077c927/src/index.ts#L168,"writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: Polls Microsoft token endpoint (device code); persist() saves token file, replacing an earlier stored token","writes: yes
+write_mode: overwrite
+deletes: no
+executes: no
+network: fixed host
+could_not_trace: no
+special_case: R4 POST read
+notes: completeLogin polls the fixed Microsoft token host. auth.persist writes a temporary credential file and renames it over the configured token path. A prior credential can be replaced.",-,no,,,,,,,,"destination_source: 
+interaction_domain: 
+domain_boundary: 
+domain_evidence: 
+exception_operation_effect: ",v0.4: ,,,,,,,,,

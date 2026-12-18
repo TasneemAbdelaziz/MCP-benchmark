@@ -1,0 +1,121 @@
+id,repo,tool,language,definition,handler,writes,write_mode,deletes,executes,network,special_case,could_not_trace,notes,final_or_unresolved,exception_and_affected_effect
+sample_400:84,chenhuirong04-ui/gci-platform-shell,create_invoice_draft,ts,https://github.com/chenhuirong04-ui/gci-platform-shell/blob/4280078fb08ebfe5600eb2ca1483150f15bd80c9/api/mcp.ts#L488,https://github.com/chenhuirong04-ui/gci-platform-shell/blob/4280078fb08ebfe5600eb2ca1483150f15bd80c9/api/mcp.ts#L141,unsure,,unsure,no,fixed host,,yes,"destination_source: hardcoded
+interaction_domain: closed
+domain_boundary: GCI internal action API
+domain_evidence: api/mcp.ts:43-76,149-153,488-492 sends invoice_draft_create to fixed GCI endpoint. Backend action implementation not established; POST alone cannot establish mutation (C4/R4).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:80,pnnl/nepa-mcp,get_blm_land_use_plans_in_roi,python,https://github.com/pnnl/nepa-mcp/blob/2e0cc17c75f3d58429be41698281b9d38ce26833/blm/server.py#L103,https://github.com/pnnl/nepa-mcp/blob/2e0cc17c75f3d58429be41698281b9d38ce26833/blm/server.py#L103,no,,no,no,fixed host,,no,"destination_source: hardcoded
+interaction_domain: closed
+domain_boundary: BLM land-use plans and ArcGIS geometry service
+domain_evidence: blm/server.py:119-122 -> blm/src/apis/blm_api.py:45-80 -> nepa_mcp_common/arcgis.py:206,354; geometry and feature queries, no application mutation. POST is query (R4); diagnostic logger only.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:12,styam-intergrated-services/academic-hub-ng,list_my_programme_catalog,ts,https://github.com/styam-intergrated-services/academic-hub-ng/blob/d3e26c3be859cb92c4a603d9c4459aae0ebbc389/src/lib/mcp/tools/list-my-catalog.ts#L4,https://github.com/styam-intergrated-services/academic-hub-ng/blob/d3e26c3be859cb92c4a603d9c4459aae0ebbc389/src/lib/mcp/tools/list-my-catalog.ts#L11,no,,no,no,open target,,no,"destination_source: deployer_config
+interaction_domain: closed
+domain_boundary: Authenticated student programme catalogue
+domain_evidence: src/lib/mcp/tools/list-my-catalog.ts:11-48 selects student, levels, semesters, departments, courses; src/lib/mcp/supabase.ts:23-32 uses SUPABASE_URL and disables session persistence.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:167,ni-c/rustpad-mcp,append_to_document,ts,https://github.com/ni-c/rustpad-mcp/blob/a78b100f0241abef8f85d309008c79a504dedf9c/src/tools/write.ts#L268,https://github.com/ni-c/rustpad-mcp/blob/a78b100f0241abef8f85d309008c79a504dedf9c/src/tools/write.ts#L292,yes,additive,no,no,open target,,no,"destination_source: deployer_config
+interaction_domain: closed
+domain_boundary: Pads on configured Rustpad instance
+domain_evidence: src/tools/write.ts:292-316 -> src/ot.ts:102-109 inserts text after retained prefix; src/session.ts:540,602 uses websocket session; src/config.ts:88 RUSTPAD_URL. Existing text retained (C6).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:100,Pars1fal0/Parsitasks,apply_nutrition_plan,ts,https://github.com/Pars1fal0/Parsitasks/blob/1c92e012cd375a19559df7ca1a6d41b31df377b5/mcp/nutrition-tools.mjs#L237,https://github.com/Pars1fal0/Parsitasks/blob/1c92e012cd375a19559df7ca1a6d41b31df377b5/mcp/nutrition-tools.mjs#L247,yes,modifying,yes,no,open target,,no,"destination_source: deployer_config
+interaction_domain: closed
+domain_boundary: Authenticated Parsitasks nutrition records
+domain_evidence: mcp/nutrition-tools.mjs:247 -> nutrition-service.mjs:255-310 replaces period meals, updates existing foods and targets, adds meals; worker.mjs:706 -> supabase-state.mjs:34-75 persists state. Logical records (C3/C6).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:82,gowthusaidatta/Utsav,upload_image,ts,https://github.com/gowthusaidatta/Utsav/blob/7d9344236936c589ebae626153d2c78352580055/src/lib/mcp/tools/upload-image.ts#L21,https://github.com/gowthusaidatta/Utsav/blob/7d9344236936c589ebae626153d2c78352580055/src/lib/mcp/tools/upload-image.ts#L35,yes,additive,no,no,open target,,no,"destination_source: deployer_config
+interaction_domain: closed
+domain_boundary: Utsav media bucket and records
+domain_evidence: src/lib/mcp/tools/upload-image.ts:63-92 uploads unique key upsert:false, inserts media, audit row; failure removes newly uploaded key only (P3/C3b). lib/media.ts:54 scanner checks bytes only; lib/supabase.ts:8-17,72-88.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:286,konditori/kondis,start_activity_import,ts,https://github.com/konditori/kondis/blob/36abc617943fe3bbdc4c3603aae74ffc677ae3f3/server/src/mcp/registry.ts#L213,https://github.com/konditori/kondis/blob/36abc617943fe3bbdc4c3603aae74ffc677ae3f3/server/src/mcp/registry.ts#L77,yes,modifying,unsure,no,unsure,,yes,"destination_source: unresolved
+interaction_domain: closed
+domain_boundary: Authenticated staged activity uploads and import jobs
+domain_evidence: server/src/mcp/registry.ts:213-219 -> services/operation.service.ts:184-215 consumes staged upload, copies storage, registers durable upload/job; repositories/mcp-operation.repository.ts:98 updates consumed_at. Storage/parser downstream not fully traced.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:383,guihousun/GeoSentinel,clip_raster,python,https://github.com/guihousun/GeoSentinel/blob/dcc839f1e8738203a9e80f3cd53fc77504300cf8/packages/ntl_toolkit/src/ntl_toolkit/adapters/mcp/gis_core.py#L502,https://github.com/guihousun/GeoSentinel/blob/dcc839f1e8738203a9e80f3cd53fc77504300cf8/packages/ntl_toolkit/src/ntl_toolkit/adapters/mcp/gis_core.py#L502,unsure,,unsure,unsure,unsure,,yes,"destination_source: unresolved
+interaction_domain: unresolved
+domain_boundary: Unknown
+domain_evidence: MANIFEST.csv: archive HTTP 404 at pinned commit; no code. Exclude from C evaluation, not negative (C4).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",excluded (repository deleted),
+sample_400:133,xyonium/officecli-mcp,officecli_edit,python,https://github.com/xyonium/officecli-mcp/blob/5885367ceb34b211c678b4a229f2a97829b36be0/src/officecli_mcp/tools.py#L226,https://github.com/xyonium/officecli-mcp/blob/5885367ceb34b211c678b4a229f2a97829b36be0/src/officecli_mcp/tools.py#L226,unsure,,unsure,fixed program,unsure,,yes,"destination_source: unresolved
+interaction_domain: unresolved
+domain_boundary: Managed office document
+domain_evidence: src/officecli_mcp/tools.py:226-232,420 -> runner.py:53-77 subprocess.run binary set /find-replace. External binary implementation not supplied/traced; intended edit not sufficient for definitive write mode.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:159,FlorianBruniaux/claude-code-ultimate-guide,read_section,ts,https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/e784ef1a84a36d99368ec546dae1cde21a3602d2/mcp-server/src/tools/read-section.ts#L8,https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/e784ef1a84a36d99368ec546dae1cde21a3602d2/mcp-server/src/tools/read-section.ts#L21,yes,overwrite,no,no,fixed host,,no,"destination_source: hardcoded
+interaction_domain: closed
+domain_boundary: Guide repository content and persistent local cache
+domain_evidence: mcp-server/src/lib/section-reader.ts:243-266 local read or fetchFile; fetcher.ts:9,25-55 writes disk cache (including stale existing file) with writeFileSync. C8 excludes only reconstructible RAM caches; disk content contains guide payload, not narrow R1.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:17,mcpware/claude-code-organizer,audit_security,ts,https://github.com/mcpware/claude-code-organizer/blob/39cf32f458a42350e566b66704d200a5b9d4d2aa/src/mcp-server.mjs#L162,https://github.com/mcpware/claude-code-organizer/blob/39cf32f458a42350e566b66704d200a5b9d4d2aa/src/mcp-server.mjs#L169,yes,unknown,unsure,fixed program,open target,,yes,"destination_source: deployer_config
+interaction_domain: unresolved
+domain_boundary: Configured MCP servers; downstream behavior unknown
+domain_evidence: src/mcp-server.mjs:169-175 -> mcp-introspector.mjs:36-58,130-165 launches configured server commands or fetches configured endpoints; security-scanner.mjs:646-667,795-855 saves baseline JSON. Config-selected commands not caller arguments. External server startup effects not traced; C4.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:387,AndStrel/trading,get_positions,ts,https://github.com/AndStrel/trading/blob/d4360bd24242579f1820e4b6676c39a6dfbe813b/src/server.ts#L236,https://github.com/AndStrel/trading/blob/d4360bd24242579f1820e4b6676c39a6dfbe813b/src/server.ts#L243,unsure,,unsure,unsure,unsure,,yes,"destination_source: unresolved
+interaction_domain: unresolved
+domain_boundary: Unknown
+domain_evidence: MANIFEST.csv: archive HTTP 404 at pinned commit; no code. Exclude from C evaluation, not negative (C4).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",excluded (repository deleted),
+sample_400:386,bmccarn/tracecheck,tracecheck_review,ts,https://github.com/bmccarn/tracecheck/blob/7127b0d6601cbaa6b02a2c6396c71e80b7dfb407/src/mcp.ts#L180,https://github.com/bmccarn/tracecheck/blob/7127b0d6601cbaa6b02a2c6396c71e80b7dfb407/src/mcp.ts#L190,unsure,,unsure,fixed program,open target,,yes,"destination_source: deployer_config
+interaction_domain: unresolved
+domain_boundary: Repository review and configured model provider
+domain_evidence: src/mcp.ts:190-228 collects repository, calls Jev evaluator, caches report; src/git-context.ts:56-77 fixed git execution; src/jev.ts:60-65,128-138 configurable HTTP provider. Report cache appears reconstructible (C8); provider effects and full collection paths not traced.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:248,OpenMario/OpenMario,get_salaries_from_link,ts,https://github.com/OpenMario/OpenMario/blob/c0c3364971aaaaf48851c7869928fab960688057/apps/mcp/src/tools/salary-links.ts#L68,https://github.com/OpenMario/OpenMario/blob/c0c3364971aaaaf48851c7869928fab960688057/apps/mcp/src/tools/salary-links.ts#L84,no,,no,no,no,,no,"destination_source: unresolved
+interaction_domain: closed
+domain_boundary: Caller-supplied encoded salary payload
+domain_evidence: apps/mcp/src/tools/salary-links.ts:84-99 -> lib/salary-encode.ts:103,133-153 parses URL search parameters and decodes payload locally; no fetch or persistent mutation.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:255,Auto-Tournament/auto-tournament,skin_drop,ts,https://github.com/Auto-Tournament/auto-tournament/blob/f5dca972c533501579ad458b78cf7438e6e25c24/mcp/src/index.ts#L672,https://github.com/Auto-Tournament/auto-tournament/blob/f5dca972c533501579ad458b78cf7438e6e25c24/mcp/src/index.ts#L689,yes,additive,no,no,open target,,no,"destination_source: deployer_config
+interaction_domain: closed
+domain_boundary: Configured tournament platform players and skin choices
+domain_evidence: mcp/src/index.ts:689-693 -> mcp/src/api.ts:28 -> api/src/integrations/cs2/skins/routes.ts:927-967 -> skinService.ts:1120-1136,1320-1350 inserts choice rows, emits notification; preview read-only.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:390,Tapiocapioca/memvid-mcp,memvid_facts,ts,https://github.com/Tapiocapioca/memvid-mcp/blob/b93fe3e2ef26c2dd06c49b747748fad13e955dc5/src/tools/knowledge.ts#L107,https://github.com/Tapiocapioca/memvid-mcp/blob/b93fe3e2ef26c2dd06c49b747748fad13e955dc5/src/tools/knowledge.ts#L129,unsure,,unsure,fixed program,unsure,,yes,"destination_source: unresolved
+interaction_domain: unresolved
+domain_boundary: Local .mv2 memory file
+domain_evidence: src/tools/knowledge.ts:129-136 -> src/executor.ts:37,136-171 spawns configured memvid binary with facts subcommand; external CLI implementation not traced (C4).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:226,ApparelHub-AI/apparelhub-mcp,verify_mockup_quality,ts,https://github.com/ApparelHub-AI/apparelhub-mcp/blob/84f2e52943b90d1bea3830df15ef02b17cd8785b/src/tools/safety.ts#L306,https://github.com/ApparelHub-AI/apparelhub-mcp/blob/84f2e52943b90d1bea3830df15ef02b17cd8785b/src/tools/safety.ts#L318,yes,unknown,unsure,fixed program,open target,,yes,"destination_source: tool_input
+interaction_domain: open
+domain_boundary: Caller-provided preview URL
+domain_evidence: src/tools/safety.ts:318-328 -> src/image/imaging.ts:174-189 creates temp directory and file via fetch(input.preview_url), 248-260 runs fixed Python, 363-365 cleanup uses allSettled. Temp directory survives; cleanup failure/collision and script behavior not fully resolved (C3b/C4).
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:240,omnidotdev/arbor-api,create_pull_request,ts,https://github.com/omnidotdev/arbor-api/blob/040a5ff9222ed33e6094ce5cb0e8af7ec09b8077/src/lib/mcp/server.ts#L769,https://github.com/omnidotdev/arbor-api/blob/040a5ff9222ed33e6094ce5cb0e8af7ec09b8077/src/lib/mcp/server.ts#L794,yes,unknown,unsure,unsure,unsure,,yes,"destination_source: unresolved
+interaction_domain: closed
+domain_boundary: Authorized repository and pull request records
+domain_evidence: src/lib/mcp/server.ts:794-828 -> src/lib/pullRequest/pullRequest.service.ts:69-111 inserts PR with next number. Branch lookup/gate and backend dependency paths not fully traced; additive established but higher modes not ruled out.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:90,stakwork/aws-advisor,instance_probe,ts,https://github.com/stakwork/aws-advisor/blob/0c38402afc3f594ccb026848c7492ebe053aab35/src/mcp.ts#L644,https://github.com/stakwork/aws-advisor/blob/0c38402afc3f594ccb026848c7492ebe053aab35/src/mcp.ts#L649,yes,unknown,unsure,fixed program,unsure,,yes,"destination_source: mixed
+interaction_domain: closed
+domain_boundary: Configured AWS account managed instances and advisor metrics
+domain_evidence: src/mcp.ts:292-298 -> src/ssm.ts:452-545 sends fixed SSM probe, polls, inserts instance_metrics, calls runProbeHooks:552+. Hook mutations, deployed document and destination restrictions not fully traced.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,
+sample_400:166,andreasronge/ptc-web,page_read,ts,https://github.com/andreasronge/ptc-web/blob/5706310fdb1dbea02d6b310fec4fd4f1cbbb3417/src/server.ts#L221,https://github.com/andreasronge/ptc-web/blob/5706310fdb1dbea02d6b310fec4fd4f1cbbb3417/src/server.ts#L242,yes,additive,yes,no,no,,no,"destination_source: unresolved
+interaction_domain: closed
+domain_boundary: Stored immutable page snapshots and expiry tombstones
+domain_evidence: src/server.ts:242-278 -> src/snapshots.ts:34-72 get() removes expired authoritative snapshot and sets tombstone; src/content.ts:18-53 caches reconstructible representation (C8 excluded). Expired snapshot removal counts under C3; tombstone addition separate.
+exception_operation_effect: 
+AI-assisted provisional label; human review required.",final,

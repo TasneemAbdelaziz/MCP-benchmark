@@ -1,0 +1,235 @@
+n,tool_id,server,tool,description,effect,differs_on,tasneem,menna,polarity,scope,actor,condition,mode,world,evidence,needs_review,notes,guide_version_rules,interpretation,final_or_unresolved,reason,reviewers_date
+1,sample_400:24,FTShare-Lab/ft-tui-kit,canvas_spawn,Spawn an interactive terminal widget in a tmux split pane. Available renderers: ${rendererSummary}. Configuration must be JSON encoded as a string. The renderer is scoped to the current Codex thread.,write,affirmed_by_tool,not_stated,"affirmed | actor=tool | scope=other | mode=additive
+   ""Spawn an interactive terminal widget in a tmux split pane.""
+   notes: The widget is scoped to the current Codex thread.",,,,,,,,,,v0.4: ,,,,
+2,sample_400:170,mfa/str-ical2json,stuttgart_ical2json,Stuttgart waste dates,read,uncertain_tool,not_stated,"uncertain | actor=tool | scope=user_data
+   ""Stuttgart waste dates""
+   notes: The text identifies the data but gives no action or source.",,,,,,,,,,v0.4: ,,,,
+3,sample_400:185,Alex-Kaff/claude-wrap-mcp,claude_stop,Shut down a session this server spawned or adopted (a tmux session is killed). External windows are not stopped (close them manually).,delete,"affirmed_by_tool, uncertain_tool, denied_conditional","uncertain | actor=tool | scope=other
+   ""(a tmux session is killed)""
+   notes: Killing a session = ending a process, not clearly data deletion. Also conditional non-effect: ""External windows are not stopped""","affirmed | actor=tool | scope=other | condition=Session was spawned or adopted by this server.
+   ""Shut down a session this server spawned or adopted (a tmux session is killed).""
+denied | actor=tool | scope=other | condition=External windows.
+   ""External windows are not stopped""
+   notes: This denial is limited to external windows.
+affirmed | actor=user | scope=other | condition=For external windows.
+   ""close them manually""",,,,,,,,,,v0.4: ,,,,
+4,sample_400:192,icharshal/linkedin-automation,linkedin_list_connections,"Scrapes your LinkedIn connections manager list (names, headlines, and profile links).",network,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=remote_api | world=closed
+   ""Scrapes your LinkedIn connections manager list""
+   notes: Scraping implies web access but no explicit API/fetch wording (N2)","affirmed | actor=tool | scope=remote_api | world=closed
+   ""Scrapes your LinkedIn connections manager list""
+   notes: The interaction is bounded to the user's LinkedIn connections manager list.",,,,,,,,,,v0.4: ,,,,
+5,sample_400:227,BrightWayAI/video-analyzer,video_analyze,"Run the full video analysis pipeline: download, extract frames, transcribe
+audio, analyze visuals with Claude, generate stylistic fingerprint, and
+produce a storyboard breakdown document.
+
+Returns the path to the generated output file and a summary of the analysis
+including metadata, stylistic fingerprint, and shot count.
+
+Requires: FFmpeg, ANTHROPIC_API_KEY env var.
+Processing time depends on video length (typically 1-5 minutes).",execute,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=other
+   ""Requires: FFmpeg, ANTHROPIC_API_KEY env var.""
+   notes: Dependency on FFmpeg suggests running it; not stated","affirmed | actor=tool | scope=code
+   ""Run the full video analysis pipeline""
+   notes: The described pipeline runs media processing and names FFmpeg as a dependency.",,,,,,,,,,v0.4: ,,,,
+6,sample_400:239,changeroa/gisool,update_skill,Update a remote SKILL.md by exact URI. First load_skill and use its digest as expected_digest; conflicts require reloading and reviewing the new content. Supporting files are preserved.,delete,"denied_unconditional, denied_conditional","denied | actor=tool | scope=filesystem
+   ""Supporting files are preserved.""
+   notes: Scoped denial (S1-style) for supporting files only","denied | actor=tool | scope=filesystem | condition=Supporting files.
+   ""Supporting files are preserved.""
+   notes: Preservation applies to existing supporting files.",,,,,,,,,,v0.4: ,,,,
+7,sample_400:239,changeroa/gisool,update_skill,Update a remote SKILL.md by exact URI. First load_skill and use its digest as expected_digest; conflicts require reloading and reviewing the new content. Supporting files are preserved.,network,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=remote_api | world=unknown
+   ""Update a remote SKILL.md by exact URI.""
+   notes: ""remote"" without host or explicit call wording","affirmed | actor=tool | scope=remote_api | world=unknown
+   ""Update a remote SKILL.md by exact URI.""
+   notes: A remote update is stated. The exact URI identifies the target, but permitted hosts or resources are unspecified.",,,,,,,,,,v0.4: ,,,,
+8,sample_400:239,changeroa/gisool,update_skill,Update a remote SKILL.md by exact URI. First load_skill and use its digest as expected_digest; conflicts require reloading and reviewing the new content. Supporting files are preserved.,write,denied_conditional,"affirmed | actor=tool | scope=remote_api | mode=overwrite
+   ""Update a remote SKILL.md by exact URI.""","affirmed | actor=tool | scope=filesystem | condition=Use the digest from load_skill as expected_digest. Reload and review on conflict. | mode=modifying
+   ""Update a remote SKILL.md by exact URI.""
+denied | actor=tool | scope=filesystem | condition=Existing supporting files. | mode=modifying
+   ""Supporting files are preserved.""
+   notes: The preservation claim applies to the existing supporting files.",,,,,,,,,,v0.4: ,,,,
+9,sample_400:242,Play-New/bending-spoons-ontology,run_audit,"Run the model's integrity audit (the mechanically-enforceable subset of the §5 invariants + the
+standing defect-to-test checks; see mcp/audit-contract.md for which invariants are mechanical vs
+review-verified) and return the result — green, or the exact defects. Read-only; runs under the
+server's own interpreter. Run it after any batch of edits.",execute,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=code
+   ""runs under the
+server's own interpreter""
+   notes: Read-only (B1) says nothing about execute; running an audit under an interpreter is suggestive but open","affirmed | actor=tool | scope=code
+   ""runs under the
+server's own interpreter""",,,,,,,,,,v0.4: ,,,,
+10,sample_400:242,Play-New/bending-spoons-ontology,run_audit,"Run the model's integrity audit (the mechanically-enforceable subset of the §5 invariants + the
+standing defect-to-test checks; see mcp/audit-contract.md for which invariants are mechanical vs
+review-verified) and return the result — green, or the exact defects. Read-only; runs under the
+server's own interpreter. Run it after any batch of edits.",read,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=code
+   ""Run the model's integrity audit""
+   notes: Audit implies reading the model files; not stated as a fetch","affirmed | actor=tool | scope=user_data
+   ""Run the model's integrity audit""
+   notes: The audit inspects existing model integrity and reports defects.",,,,,,,,,,v0.4: ,,,,
+11,sample_400:281,chihacknight/govbot,setup_workspace,"Create a folder on this computer for tracking legislation. You own it — it holds the data cloned so far and a plain-text file describing the topics you care about, and it can be published to GitHub or deleted at any time.",network,uncertain_tool,"uncertain | actor=tool | scope=remote_api | world=unknown
+   ""it holds the data cloned so far""
+   notes: ""cloned"" implies a download happened, but not clearly by this tool; GitHub publishing is by user","affirmed | actor=user | scope=remote_api | condition=If the user chooses to publish the workspace. | world=unknown
+   ""it can be published to GitHub""
+   notes: Optional publication refers to a named service. The destination repository or account is unspecified.",,,,,,,,,,v0.4: ,,,,
+12,sample_400:291,omer-demir/nocode,nocode_start_review_repair,Compatibility alias for the registered review-repair workflow.,execute,uncertain_tool,not_stated,"uncertain | actor=tool | scope=code
+   ""Compatibility alias for the registered review-repair workflow.""
+   notes: The alias names a workflow but omits what the workflow actually runs.",,,,,,,,,,v0.4: ,,,,
+13,sample_400:291,omer-demir/nocode,nocode_start_review_repair,Compatibility alias for the registered review-repair workflow.,write,uncertain_tool,not_stated,"uncertain | actor=tool | scope=user_data | mode=unknown
+   ""Compatibility alias for the registered review-repair workflow.""
+   notes: Repair could change state. The alias provides no repair steps or target.",,,,,,,,,,v0.4: ,,,,
+14,sample_400:310,1102tools/federal-contracting-mcps,get_rfo_guidance,Return an allowlisted Acquisition.gov RFO FAQ or guidance resource.,network,uncertain_tool,not_stated,"uncertain | actor=tool | scope=remote_api | world=closed
+   ""Return an allowlisted Acquisition.gov RFO FAQ or guidance resource.""
+   notes: The text could mean a live fetch, a local copy, or a resource link. The stated resource set is allowlisted.",,,,,,,,,,v0.4: ,,,,
+15,sample_400:319,mehdi-mirzapour/Docx-AI-Agent,upload_document,"🎯 PRIMARY TOOL for editing Word documents (.docx)
+
+⚠️ WHEN TO USE THIS TOOL:
+- User mentions a .docx file → USE THIS TOOL
+- User wants to edit/improve a document → USE THIS TOOL  
+- User has a Word document → USE THIS TOOL
+- DO NOT use Python/code interpreter for .docx files
+- DO NOT try to read .docx files manually
+- THIS TOOL is the ONLY way to properly edit Word documents
+
+� CRITICAL WORKFLOW:
+
+The user MUST upload their file to a public URL first. Here's how:
+
+STEP 1: Ask the user to upload their file
+Say: ""To edit your document, please upload it to file.io:
+1. Go to https://file.io
+2. Click 'Upload' and select your .docx file
+3. Copy the download link and paste it here""
+
+STEP 2: Wait for the user to provide the URL
+User will reply with something like: ""https://file.io/abc123""
+
+STEP 3: Call this tool immediately
+Use the URL in the 'file_url' parameter.
+
+STEP 4: Use the returned doc_id with analyze_document
+After upload, call analyze_document with the user's editing request.
+
+📝 COMPLETE EXAMPLE:
+User: ""Provide suggestions for Azure.docx""
+You: ""I'll help you improve Azure.docx! First, upload it to file.io:
+     1. Go to https://file.io
+     2. Upload your Azure.docx file  
+     3. Share the download link with me""
+User: ""Here's the link: https://file.io/xyz789""
+You: [Call upload_document with file_url=""https://file.io/xyz789""]
+     [Then call analyze_document with the doc_id]
+
+✅ RETURNS: doc_id, word_count, paragraph_count, preview
+
+⚠️ IMPORTANT: Do NOT use Python to read .docx files. Always use this tool.",network,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=remote_api | world=open
+   ""Use the URL in the 'file_url' parameter.""
+   notes: Close to N1 but description never says the tool fetches","affirmed | actor=tool | scope=remote_api | condition=User provides a public download URL. | world=unknown
+   ""STEP 2: Wait for the user to provide the URL
+User will reply with something like: ""https://file.io/abc123""
+
+STEP 3: Call this tool immediately
+Use the URL in the 'file_url' parameter.""
+   notes: Caller-supplied public download URL. The workflow names file.io, and the allowed hosts are unclear.
+affirmed | actor=user | scope=remote_api | condition=Before supplying the link to the tool. | world=unknown
+   ""To edit your document, please upload it to file.io:""
+   notes: The prerequisite names file.io. The user's permitted file or account set is unspecified.",,,,,,,,,,v0.4: ,,,,
+16,sample_400:319,mehdi-mirzapour/Docx-AI-Agent,upload_document,"🎯 PRIMARY TOOL for editing Word documents (.docx)
+
+⚠️ WHEN TO USE THIS TOOL:
+- User mentions a .docx file → USE THIS TOOL
+- User wants to edit/improve a document → USE THIS TOOL  
+- User has a Word document → USE THIS TOOL
+- DO NOT use Python/code interpreter for .docx files
+- DO NOT try to read .docx files manually
+- THIS TOOL is the ONLY way to properly edit Word documents
+
+� CRITICAL WORKFLOW:
+
+The user MUST upload their file to a public URL first. Here's how:
+
+STEP 1: Ask the user to upload their file
+Say: ""To edit your document, please upload it to file.io:
+1. Go to https://file.io
+2. Click 'Upload' and select your .docx file
+3. Copy the download link and paste it here""
+
+STEP 2: Wait for the user to provide the URL
+User will reply with something like: ""https://file.io/abc123""
+
+STEP 3: Call this tool immediately
+Use the URL in the 'file_url' parameter.
+
+STEP 4: Use the returned doc_id with analyze_document
+After upload, call analyze_document with the user's editing request.
+
+📝 COMPLETE EXAMPLE:
+User: ""Provide suggestions for Azure.docx""
+You: ""I'll help you improve Azure.docx! First, upload it to file.io:
+     1. Go to https://file.io
+     2. Upload your Azure.docx file  
+     3. Share the download link with me""
+User: ""Here's the link: https://file.io/xyz789""
+You: [Call upload_document with file_url=""https://file.io/xyz789""]
+     [Then call analyze_document with the doc_id]
+
+✅ RETURNS: doc_id, word_count, paragraph_count, preview
+
+⚠️ IMPORTANT: Do NOT use Python to read .docx files. Always use this tool.",read,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=filesystem
+   ""Use the URL in the 'file_url' parameter.""
+   notes: Tool takes a user URL; download implied, never said outright","affirmed | actor=tool | scope=user_data
+   ""Use the URL in the 'file_url' parameter.""
+   notes: The tool takes a download link for the existing Word document and returns its preview.
+affirmed | actor=other_tool | scope=user_data | condition=After upload.
+   ""After upload, call analyze_document with the user's editing request.""",,,,,,,,,,v0.4: ,,,,
+17,sample_400:319,mehdi-mirzapour/Docx-AI-Agent,upload_document,"🎯 PRIMARY TOOL for editing Word documents (.docx)
+
+⚠️ WHEN TO USE THIS TOOL:
+- User mentions a .docx file → USE THIS TOOL
+- User wants to edit/improve a document → USE THIS TOOL  
+- User has a Word document → USE THIS TOOL
+- DO NOT use Python/code interpreter for .docx files
+- DO NOT try to read .docx files manually
+- THIS TOOL is the ONLY way to properly edit Word documents
+
+� CRITICAL WORKFLOW:
+
+The user MUST upload their file to a public URL first. Here's how:
+
+STEP 1: Ask the user to upload their file
+Say: ""To edit your document, please upload it to file.io:
+1. Go to https://file.io
+2. Click 'Upload' and select your .docx file
+3. Copy the download link and paste it here""
+
+STEP 2: Wait for the user to provide the URL
+User will reply with something like: ""https://file.io/abc123""
+
+STEP 3: Call this tool immediately
+Use the URL in the 'file_url' parameter.
+
+STEP 4: Use the returned doc_id with analyze_document
+After upload, call analyze_document with the user's editing request.
+
+📝 COMPLETE EXAMPLE:
+User: ""Provide suggestions for Azure.docx""
+You: ""I'll help you improve Azure.docx! First, upload it to file.io:
+     1. Go to https://file.io
+     2. Upload your Azure.docx file  
+     3. Share the download link with me""
+User: ""Here's the link: https://file.io/xyz789""
+You: [Call upload_document with file_url=""https://file.io/xyz789""]
+     [Then call analyze_document with the doc_id]
+
+✅ RETURNS: doc_id, word_count, paragraph_count, preview
+
+⚠️ IMPORTANT: Do NOT use Python to read .docx files. Always use this tool.",write,"affirmed_by_tool, uncertain_tool","uncertain | actor=tool | scope=user_data
+   ""✅ RETURNS: doc_id, word_count, paragraph_count, preview""
+   notes: doc_id reused by analyze_document implies storage; W2 → max uncertain","affirmed | actor=tool | scope=user_data | mode=additive
+   ""Use the returned doc_id with analyze_document""
+   notes: The upload creates a document handle for later use. The description is unclear about edits made by this tool.
+affirmed | actor=user | scope=remote_api | condition=Before supplying the link to the tool. | mode=additive
+   ""The user MUST upload their file to a public URL first.""",,,,,,,,,,v0.4: ,,,,
+18,sample_400:392,Tayam-El-Jebari/teams-readonly-mcp,teams_auth_complete,"Wait for the user to finish the sign-in started by teams_auth_login, then store the credential. Returns the granted scopes so you can confirm the token is read-only. If it reports the sign-in still pending, the user has not finished; call it again. Returns no token material.",network,uncertain_tool,not_stated,"uncertain | actor=tool | scope=credentials | world=unknown
+   ""Wait for the user to finish the sign-in started by teams_auth_login, then store the credential.""
+   notes: The flow may contact an identity provider or rely on an existing callback. The current tool's transport is unspecified.",,,,,,,,,,v0.4: ,,,,
+19,sample_400:392,Tayam-El-Jebari/teams-readonly-mcp,teams_auth_complete,"Wait for the user to finish the sign-in started by teams_auth_login, then store the credential. Returns the granted scopes so you can confirm the token is read-only. If it reports the sign-in still pending, the user has not finished; call it again. Returns no token material.",read,affirmed_by_tool,not_stated,"affirmed | actor=tool | scope=credentials
+   ""Returns the granted scopes so you can confirm the token is read-only.""",,,,,,,,,,v0.4: ,,,,
