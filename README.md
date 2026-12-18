@@ -38,7 +38,9 @@ frame/
   repositories_frame.csv              the 51,473-repository sampling frame and the source(s) of each repository
   repositories_sample5000_scan.csv    the 5,000 sampled repositories: pinned commit, scan status, tool counts
 tools/
-  tools_v3.jsonl.gz                   every tool registration found at the pinned commits (one JSON per line)
+  tools_v3.csv                        all 62,375 tools, one row each (description, hints, effects, rules, GitHub link)
+  by_repo/<owner>__<repo>.jsonl       the full record of every tool, one file per repository (2,733 files)
+  tools_v3.jsonl.gz                   the same full records in a single compressed file
 samples/
   tri500_A_sample.jsonl               sample A (seed 2030) and its population (population.json)
   tri500_B_sample.jsonl               sample B and its population
@@ -51,7 +53,7 @@ labels/
 mutation/                             mutation-testing reports
 ```
 
-## `tools/tools_v3.jsonl.gz`: one record per tool registration
+## Tool records (`tools/by_repo/*.jsonl`, `tools/tools_v3.jsonl.gz`): one record per tool registration
 
 | Field | Meaning |
 |---|---|
@@ -69,6 +71,12 @@ mutation/                             mutation-testing reports
 
 `effects` and `inconsistencies` are **detector output**, not ground truth. The detector follows calls up to depth
 three and only through a curated sink catalog, so a missing effect is weak evidence that the effect is absent.
+
+`tools/tools_v3.csv` flattens the same records: one column per hint, effects as `category:sink@file:line`,
+rule names for the strict and lenient inconsistencies, and a link to the registration at the pinned commit.
+
+The source code of the repositories is not included: it belongs to its owners, and many repositories carry no
+license that permits redistribution. Every record points to the exact commit, so the code can be fetched from GitHub.
 
 ## Label provenance
 
