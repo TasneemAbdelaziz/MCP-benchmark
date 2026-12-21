@@ -32,9 +32,10 @@ oracle_report.md        per-tool table and detector-versus-oracle counts
 oracle_runs/<server>/   server_setup.json (install and start command) and, per executed tool,
                         spec.json (sinks and calls) and record.json (observed effects)
 pins.json               the two pinned commits
+source/                 the servers' source code at the pinned commits, with licenses (see source/README.md)
 ```
 
-No third-party source code is copied. Each record links to the tool's code at the pinned commit.
+Each record links to the tool's code at the pinned commit. The code itself is also in `source/`, copied unmodified with its license.
 Descriptions and annotation values are quoted from the servers (MIT, `modelcontextprotocol/servers`;
 Apache-2.0, `PrefectHQ/fastmcp`).
 
