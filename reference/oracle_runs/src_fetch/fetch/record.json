@@ -1,0 +1,120 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "mcp_server_fetch:main"
+  ],
+  "cwd": "/app/src/fetch",
+  "tool": "fetch",
+  "env": {
+   "PYTHONPATH": "/app/src/fetch/src:/app/src/fetch"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "network",
+    "sink": "httpx.AsyncClient.build_request",
+    "file": "src/mcp_server_fetch/server.py",
+    "line": 550,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "network",
+    "sink": "httpx.AsyncClient.send",
+    "file": "src/mcp_server_fetch/server.py",
+    "line": 556,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "network",
+    "sink": "httpx.AsyncClient.send",
+    "file": "src/mcp_server_fetch/server.py",
+    "line": 568,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "network",
+    "sink": "httpx.Response.headers.get",
+    "file": "src/mcp_server_fetch/server.py",
+    "line": 525,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "network",
+    "sink": "httpx.Response.aiter_raw",
+    "file": "src/mcp_server_fetch/server.py",
+    "line": 587,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "network",
+    "sink": "httpx.Response.headers.get",
+    "file": "src/mcp_server_fetch/server.py",
+    "line": 656,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ]
+ },
+ "error": "McpError: Connection closed | server stderr: bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1149, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 690, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/app/src/fetch/src/mcp_server_fetch/__init__.py\", line 2, in <module>\n    from .server import serve\n  File \"/app/src/fetch/src/mcp_server_fetch/server.py\", line 40, in <module>\n    import markdownify\nModuleNotFoundError: No module named 'markdownify'\n"
+}

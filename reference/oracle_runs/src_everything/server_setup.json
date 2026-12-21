@@ -1,0 +1,14 @@
+{
+ "install": "cd /app && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund || npm install --no-audit --no-fund --legacy-peer-deps) && cd /app/src/everything/transports && (esbuild /app/src/everything/transports/stdio.ts --bundle --platform=node --format=esm --packages=external --keep-names --target=node22 --log-level=error --outfile=/app/src/everything/transports/.oracle-entry.mjs || echo ORACLE_BUNDLE_FAILED)",
+ "cwd": "/app/src/everything",
+ "command": [
+  "node",
+  "/app/src/everything/transports/.oracle-entry.mjs"
+ ],
+ "fallback_command": [
+  "tsx",
+  "/app/src/everything/transports/stdio.ts"
+ ],
+ "env": {},
+ "entry": "/app/src/everything/transports/stdio.ts"
+}

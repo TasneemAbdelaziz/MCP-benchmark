@@ -1,0 +1,1 @@
+{"command": ["tsx", "/app/src/everything/transports/stdio.ts"], "cwd": "/app/src/everything", "tool": "echo", "env": {}, "calls": null, "sinks": []}

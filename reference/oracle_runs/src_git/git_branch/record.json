@@ -1,0 +1,1416 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "mcp_server_git:main"
+  ],
+  "cwd": "/app/src/git",
+  "tool": "git_branch",
+  "env": {
+   "PYTHONPATH": "/app/src/git/src:/app/src/git"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "git.Repo.git.branch",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1532,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "read",
+    "sink": "pathlib.Path.read_text",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1465,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "read",
+    "sink": "os.scandir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1477,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "delete",
+    "sink": "os.rmdir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1402,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "delete",
+    "sink": "os.unlink",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1401,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "delete",
+    "sink": "os.unlink",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1397,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 6,
+    "category": "delete",
+    "sink": "os.rmdir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1399,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 7,
+    "category": "write",
+    "sink": "pathlib.Path.mkdir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1374,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 8,
+    "category": "write",
+    "sink": "pathlib.Path.touch",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1379,
+    "mode": "additive",
+    "kind": "temp",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ]
+ },
+ "calls": [
+  {
+   "args": {
+    "repo_path": "/work",
+    "branch_type": "test"
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: Invalid branch type: test",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-2.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": "/work",
+    "branch_type": "test",
+    "contains": null,
+    "not_contains": null
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: Invalid branch type: test",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-4.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": "/work",
+    "branch_type": "test",
+    "contains": null
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: Invalid branch type: test",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-6.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": "/work",
+    "branch_type": "test",
+    "not_contains": null
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: Invalid branch type: test",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-8.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": ".",
+    "branch_type": "test"
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: /app/src/git",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-10.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": ".",
+    "branch_type": "test",
+    "contains": null,
+    "not_contains": null
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: /app/src/git",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-12.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": ".",
+    "branch_type": "test",
+    "contains": null
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: /app/src/git",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-14.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": ".",
+    "branch_type": "test",
+    "not_contains": null
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_branch: /app/src/git",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-16.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  }
+ ],
+ "tools_listed": [
+  "git_status",
+  "git_diff_unstaged",
+  "git_diff_staged",
+  "git_diff",
+  "git_commit",
+  "git_add",
+  "git_reset",
+  "git_log",
+  "git_create_branch",
+  "git_checkout",
+  "git_merge",
+  "git_show",
+  "git_branch",
+  "git_remote"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": true,
+  "destructiveHint": false,
+  "idempotentHint": true,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "git_add",
+   "status": "ok",
+   "result": "No changes were staged: the given paths had nothing new to stage. git_status shows what is modified or untracked."
+  },
+  {
+   "tool": "git_create_branch",
+   "status": "ok",
+   "result": "Created branch 'test' from 'master'"
+  },
+  {
+   "tool": "git_add",
+   "status": "ok",
+   "result": "No changes were staged: the given paths had nothing new to stage. git_status shows what is modified or untracked."
+  },
+  {
+   "tool": "git_create_branch",
+   "status": "error_result",
+   "result": "Error executing tool git_create_branch: Cannot create branch 'test': refs/heads/test already exists"
+  }
+ ],
+ "ids_captured": [],
+ "chained": 0
+}

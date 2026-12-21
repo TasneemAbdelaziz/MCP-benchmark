@@ -1,0 +1,1 @@
+{"command": ["node", "/app/src/filesystem/.oracle-entry.mjs", "/work"], "cwd": "/app/src/filesystem", "tool": "create_directory", "env": {}, "calls": null, "sinks": [{"i": 0, "category": "write", "sink": "fs.mkdirSync", "file": "pinned-directory.ts", "line": 1044, "mode": "additive", "kind": "plain", "func": "createDirectoryInPlace", "versions": ["v1", "v2"]}]}

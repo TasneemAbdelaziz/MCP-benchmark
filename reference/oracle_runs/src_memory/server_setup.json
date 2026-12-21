@@ -1,0 +1,16 @@
+{
+ "install": "cd /app && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund || npm install --no-audit --no-fund --legacy-peer-deps) && cd /app/src/memory && (esbuild /app/src/memory/index.ts --bundle --platform=node --format=esm --packages=external --keep-names --target=node22 --log-level=error --outfile=/app/src/memory/.oracle-entry.mjs || echo ORACLE_BUNDLE_FAILED)",
+ "cwd": "/app/src/memory",
+ "command": [
+  "node",
+  "/app/src/memory/.oracle-entry.mjs"
+ ],
+ "fallback_command": [
+  "tsx",
+  "/app/src/memory/index.ts"
+ ],
+ "env": {
+  "MEMORY_FILE_PATH": "/work/data/store.json"
+ },
+ "entry": "/app/src/memory/index.ts"
+}

@@ -1,0 +1,1 @@
+{"command": ["node", "/app/src/filesystem/.oracle-entry.mjs", "/work"], "cwd": "/app/src/filesystem", "tool": "list_allowed_directories", "env": {}, "calls": null, "sinks": []}

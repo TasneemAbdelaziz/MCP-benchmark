@@ -1,0 +1,701 @@
+{
+ "spec": {
+  "command": [
+   "/app/.venv-run/bin/python",
+   "--call",
+   "mcp_server_git:main"
+  ],
+  "cwd": "/app/src/git",
+  "tool": "git_show",
+  "env": {
+   "PYTHONPATH": "/app/src/git/src:/app/src/git"
+  },
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "git.Repo.rev_parse",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1032,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "read",
+    "sink": "git.Repo.commit",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1039,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "read",
+    "sink": "pathlib.Path.read_text",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1465,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "read",
+    "sink": "os.scandir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1477,
+    "mode": null,
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "delete",
+    "sink": "os.rmdir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1402,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "delete",
+    "sink": "os.unlink",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1401,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 6,
+    "category": "delete",
+    "sink": "os.unlink",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1397,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 7,
+    "category": "delete",
+    "sink": "os.rmdir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1399,
+    "mode": null,
+    "kind": "cleanup",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 8,
+    "category": "write",
+    "sink": "pathlib.Path.mkdir",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1374,
+    "mode": "additive",
+    "kind": "plain",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 9,
+    "category": "write",
+    "sink": "pathlib.Path.touch",
+    "file": "src/mcp_server_git/server.py",
+    "line": 1379,
+    "mode": "additive",
+    "kind": "temp",
+    "func": null,
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ]
+ },
+ "calls": [
+  {
+   "args": {
+    "repo_path": "/work",
+    "revision": "test"
+   },
+   "status": "ok",
+   "result": "commit 904f9c08c947051ab445715a81afa5b2b16f87dc\nAuthor: oracle <oracle@example.com>\nDate:   2026-12-01 19:21:48 +0000\n\n    seed\n\n--- /dev/null\n+++ b/a.txt\n@@ -0,0 +1 @@\n+alpha\n\n--- /dev/null\n+++ b/data/items.json\n@@ -0,0 +1 @@\n+[{\"id\": \"1\", \"name\": \"first\"}]\n\n--- /dev/null\n+++ b/notes/n1.md\n@@ -0,0 +1,2 @@\n+# note one\n+hello\n",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "config",
+      "--show-scope",
+      "-z",
+      "--get-regexp",
+      "^(core\\\\.hookspath|filter\\\\..*\\\\.(clean|smudge|process)|merge\\\\..*\\\\.driver|branch\\\\..+\\\\.mergeoptions|lfs\\\\.extension\\\\..*\\\\.(clean|smudge)|lfs\\\\.customtransfer\\\\..*\\\\.(path|args)|lfs\\\\.standalonetransferagent)$"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "ls-files",
+      "-z",
+      "--stage"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "version"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch-check"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch-check"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch-check"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch-check"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "cat-file",
+      "--batch"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR",
+      "O_CLOEXEC"
+     ],
+     "failed": false
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "-c",
+      "diff.mnemonicPrefix=false",
+      "diff-tree",
+      "904f9c08c947051ab445715a81afa5b2b16f87dc",
+      "--root",
+      "-r",
+      "--abbrev=40",
+      "--full-index",
+      "-M",
+      "-p",
+      "--no-ext-diff",
+      "--no-color"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "-c",
+      "diff.mnemonicPrefix=false",
+      "diff-tree",
+      "904f9c08c947051ab445715a81afa5b2b16f87dc",
+      "--root",
+      "-r",
+      "--abbrev=40",
+      "--full-index",
+      "-M",
+      "-p",
+      "--no-ext-diff",
+      "--no-color"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "-c",
+      "diff.mnemonicPrefix=false",
+      "diff-tree",
+      "904f9c08c947051ab445715a81afa5b2b16f87dc",
+      "--root",
+      "-r",
+      "--abbrev=40",
+      "--full-index",
+      "-M",
+      "-p",
+      "--no-ext-diff",
+      "--no-color"
+     ],
+     "failed": true
+    },
+    {
+     "call": "execve",
+     "argv": [
+      "git",
+      "-c",
+      "diff.mnemonicPrefix=false",
+      "diff-tree",
+      "904f9c08c947051ab445715a81afa5b2b16f87dc",
+      "--root",
+      "-r",
+      "--abbrev=40",
+      "--full-index",
+      "-M",
+      "-p",
+      "--no-ext-diff",
+      "--no-color"
+     ],
+     "failed": false
+    },
+    {
+     "call": "open_write",
+     "path": "/dev/null",
+     "flags": [
+      "O_RDWR"
+     ],
+     "failed": false
+    }
+   ],
+   "coverage_files": [
+    "py-17-2.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  },
+  {
+   "args": {
+    "repo_path": ".",
+    "revision": "test"
+   },
+   "status": "error_result",
+   "result": "Error executing tool git_show: /app/src/git",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "py-17-4.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 1,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 3,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 5,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "line"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "line"
+    }
+   ]
+  }
+ ],
+ "tools_listed": [
+  "git_status",
+  "git_diff_unstaged",
+  "git_diff_staged",
+  "git_diff",
+  "git_commit",
+  "git_add",
+  "git_reset",
+  "git_log",
+  "git_create_branch",
+  "git_checkout",
+  "git_merge",
+  "git_show",
+  "git_branch",
+  "git_remote"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": true,
+  "destructiveHint": false,
+  "idempotentHint": true,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "git_add",
+   "status": "ok",
+   "result": "No changes were staged: the given paths had nothing new to stage. git_status shows what is modified or untracked."
+  },
+  {
+   "tool": "git_create_branch",
+   "status": "ok",
+   "result": "Created branch 'test' from 'master'"
+  },
+  {
+   "tool": "git_add",
+   "status": "ok",
+   "result": "No changes were staged: the given paths had nothing new to stage. git_status shows what is modified or untracked."
+  },
+  {
+   "tool": "git_create_branch",
+   "status": "error_result",
+   "result": "Error executing tool git_create_branch: Cannot create branch 'test': refs/heads/test already exists"
+  }
+ ],
+ "ids_captured": [],
+ "chained": 0
+}

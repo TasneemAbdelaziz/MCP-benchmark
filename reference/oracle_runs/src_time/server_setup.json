@@ -1,0 +1,13 @@
+{
+ "install": "cd /app/src/time && /opt/harness/bin/uv venv /app/.venv-run --python 3.11 && (/opt/harness/bin/uv pip install --python /app/.venv-run/bin/python --exclude-newer 2026-11-27T09:38:51Z -e . || /opt/harness/bin/uv pip install --python /app/.venv-run/bin/python --exclude-newer 2026-11-27T09:38:51Z mcp) && /opt/harness/bin/uv pip install --python /app/.venv-run/bin/python coverage==7.6.1",
+ "cwd": "/app/src/time",
+ "command": [
+  "/app/.venv-run/bin/python",
+  "--call",
+  "mcp_server_time:main"
+ ],
+ "env": {
+  "PYTHONPATH": "/app/src/time/src:/app/src/time"
+ },
+ "entry": "/app/src/time/src/mcp_server_time/transport.py"
+}

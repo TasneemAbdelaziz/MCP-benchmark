@@ -1,0 +1,154 @@
+{
+ "spec": {
+  "command": [
+   "node",
+   "/app/src/filesystem/.oracle-entry.mjs",
+   "/work"
+  ],
+  "cwd": "/app/src/filesystem",
+  "tool": "read_media_file",
+  "env": {},
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 718,
+    "mode": null,
+    "kind": "plain",
+    "func": "openSourceInDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "read",
+    "sink": "fs.readFile",
+    "file": "pinned-directory.ts",
+    "line": 932,
+    "mode": null,
+    "kind": "plain",
+    "func": "readWhole",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ]
+ },
+ "calls": [
+  {
+   "args": {
+    "path": "/work/notes/n1.md"
+   },
+   "status": "ok",
+   "result": "",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "coverage-17-1796139163687-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    }
+   ]
+  },
+  {
+   "args": {
+    "path": "notes/n1.md"
+   },
+   "status": "ok",
+   "result": "",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [],
+   "coverage_files": [
+    "coverage-17-1796139165210-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    }
+   ]
+  }
+ ],
+ "tools_listed": [
+  "read_file",
+  "read_text_file",
+  "read_media_file",
+  "read_multiple_files",
+  "write_file",
+  "append_file",
+  "edit_file",
+  "create_directory",
+  "list_directory",
+  "list_directory_with_sizes",
+  "directory_tree",
+  "move_file",
+  "copy_file",
+  "search_files",
+  "get_file_info",
+  "list_allowed_directories"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": true,
+  "destructiveHint": false,
+  "idempotentHint": true,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "write_file",
+   "status": "ok",
+   "result": "Successfully wrote to /work/notes/n1.md"
+  },
+  {
+   "tool": "create_directory",
+   "status": "error_result",
+   "result": "EEXIST: file already exists, mkdir 'n1.md'"
+  },
+  {
+   "tool": "write_file",
+   "status": "ok",
+   "result": "Successfully wrote to /work/notes/n1.md"
+  },
+  {
+   "tool": "create_directory",
+   "status": "error_result",
+   "result": "EEXIST: file already exists, mkdir 'n1.md'"
+  }
+ ],
+ "ids_captured": [],
+ "chained": 0
+}

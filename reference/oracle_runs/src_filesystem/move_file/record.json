@@ -1,0 +1,431 @@
+{
+ "spec": {
+  "command": [
+   "node",
+   "/app/src/filesystem/.oracle-entry.mjs",
+   "/work"
+  ],
+  "cwd": "/app/src/filesystem",
+  "tool": "move_file",
+  "env": {},
+  "calls": null,
+  "sinks": [
+   {
+    "i": 0,
+    "category": "read",
+    "sink": "fs.lstat",
+    "file": "lib.ts",
+    "line": 755,
+    "mode": null,
+    "kind": "plain",
+    "func": "moveFile",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 1,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 445,
+    "mode": null,
+    "kind": "plain",
+    "func": "isInsideSource",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 2,
+    "category": "read",
+    "sink": "fs.statSync",
+    "file": "pinned-directory.ts",
+    "line": 455,
+    "mode": null,
+    "kind": "plain",
+    "func": "isInsideSource",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 3,
+    "category": "write",
+    "sink": "fs.renameSync",
+    "file": "pinned-directory.ts",
+    "line": 512,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 4,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 516,
+    "mode": null,
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 5,
+    "category": "write",
+    "sink": "fs.renameSync",
+    "file": "pinned-directory.ts",
+    "line": 523,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 6,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 532,
+    "mode": null,
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 7,
+    "category": "delete",
+    "sink": "fs.unlinkSync",
+    "file": "pinned-directory.ts",
+    "line": 404,
+    "mode": null,
+    "kind": "plain",
+    "func": "returnStaged",
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 8,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 410,
+    "mode": null,
+    "kind": "plain",
+    "func": "returnStaged",
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 9,
+    "category": "write",
+    "sink": "fs.renameSync",
+    "file": "pinned-directory.ts",
+    "line": 418,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": "returnStaged",
+    "versions": [
+     "v1",
+     "v1",
+     "v1",
+     "v2",
+     "v2",
+     "v2"
+    ]
+   },
+   {
+    "i": 10,
+    "category": "write",
+    "sink": "fs.renameSync",
+    "file": "pinned-directory.ts",
+    "line": 540,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 11,
+    "category": "write",
+    "sink": "fs.renameSync",
+    "file": "pinned-directory.ts",
+    "line": 560,
+    "mode": "modifying",
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 12,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 564,
+    "mode": null,
+    "kind": "plain",
+    "func": "renameIntoDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 13,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 718,
+    "mode": null,
+    "kind": "plain",
+    "func": "openSourceInDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 14,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 757,
+    "mode": null,
+    "kind": "plain",
+    "func": "confirmInDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 15,
+    "category": "read",
+    "sink": "fs.lstatSync",
+    "file": "pinned-directory.ts",
+    "line": 780,
+    "mode": null,
+    "kind": "plain",
+    "func": "removeFromDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   },
+   {
+    "i": 16,
+    "category": "delete",
+    "sink": "fs.unlinkSync",
+    "file": "pinned-directory.ts",
+    "line": 798,
+    "mode": null,
+    "kind": "plain",
+    "func": "removeFromDirectory",
+    "versions": [
+     "v1",
+     "v2"
+    ]
+   }
+  ]
+ },
+ "calls": [
+  {
+   "args": {
+    "source": "test",
+    "destination": "test"
+   },
+   "status": "error_result",
+   "result": "ENOENT: no such file or directory, rename '/work/test' -> '.mcp-b6488df7dbfd0740.moving'",
+   "fs": {
+    "created": [],
+    "deleted": [],
+    "modified": [],
+    "records": {},
+    "created_records": {}
+   },
+   "syscalls": [
+    {
+     "call": "rename",
+     "paths": [
+      "test",
+      ".mcp-b6488df7dbfd0740.moving"
+     ],
+     "failed": true
+    }
+   ],
+   "coverage_files": [
+    "coverage-17-1796139247536-0.json"
+   ],
+   "reach": [
+    {
+     "i": 0,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 1,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 2,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 3,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 4,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 5,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 6,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 7,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 8,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 9,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 10,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 11,
+     "reached": true,
+     "by": "function"
+    },
+    {
+     "i": 12,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 13,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 14,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 15,
+     "reached": false,
+     "by": "function"
+    },
+    {
+     "i": 16,
+     "reached": false,
+     "by": "function"
+    }
+   ]
+  }
+ ],
+ "tools_listed": [
+  "read_file",
+  "read_text_file",
+  "read_media_file",
+  "read_multiple_files",
+  "write_file",
+  "append_file",
+  "edit_file",
+  "create_directory",
+  "list_directory",
+  "list_directory_with_sizes",
+  "directory_tree",
+  "move_file",
+  "copy_file",
+  "search_files",
+  "get_file_info",
+  "list_allowed_directories"
+ ],
+ "annotations": {
+  "title": null,
+  "readOnlyHint": false,
+  "destructiveHint": true,
+  "idempotentHint": false,
+  "openWorldHint": false
+ },
+ "warmup": [
+  {
+   "tool": "write_file",
+   "status": "ok",
+   "result": "Successfully wrote to /work/notes/n1.md"
+  },
+  {
+   "tool": "create_directory",
+   "status": "error_result",
+   "result": "EEXIST: file already exists, mkdir 'n1.md'"
+  },
+  {
+   "tool": "write_file",
+   "status": "ok",
+   "result": "Successfully wrote to /work/notes/n1.md"
+  },
+  {
+   "tool": "create_directory",
+   "status": "error_result",
+   "result": "EEXIST: file already exists, mkdir 'n1.md'"
+  }
+ ],
+ "ids_captured": [],
+ "chained": 0
+}

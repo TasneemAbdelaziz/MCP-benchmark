@@ -1,0 +1,14 @@
+{
+ "install": "cd /app && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund || npm install --no-audit --no-fund --legacy-peer-deps) && cd /app/src/sequentialthinking && (esbuild /app/src/sequentialthinking/index.ts --bundle --platform=node --format=esm --packages=external --keep-names --target=node22 --log-level=error --outfile=/app/src/sequentialthinking/.oracle-entry.mjs || echo ORACLE_BUNDLE_FAILED)",
+ "cwd": "/app/src/sequentialthinking",
+ "command": [
+  "node",
+  "/app/src/sequentialthinking/.oracle-entry.mjs"
+ ],
+ "fallback_command": [
+  "tsx",
+  "/app/src/sequentialthinking/index.ts"
+ ],
+ "env": {},
+ "entry": "/app/src/sequentialthinking/index.ts"
+}
